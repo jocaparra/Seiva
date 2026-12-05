@@ -7,6 +7,7 @@ import Demo from "./components/Demo.jsx";
 import Journey from "./components/Journey.jsx";
 import Security from "./components/Security.jsx";
 import Testimonials from "./components/Testimonials.jsx";
+import Calculadora from "./components/Calculadora.jsx";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       <Demo content={content} />
       <Journey content={content} />
       <Security content={content} />
+      <Calculadora content={content} />
       {content.testimonials.visivel ? <Testimonials content={content} /> : null}
     </Layout>
   );
