@@ -13,43 +13,68 @@ export function Announcement({ content }) {
   );
 }
 
-// Aparência do menu conforme o que está atrás dele
+// Aparência da barra flutuante conforme o que está atrás dele
 const ESTILOS = {
-  topo: "bg-transparent text-white on-dark", // sobre o vídeo do topo
-  claro: "bg-bg text-ink",
-  fadeClaro: "bg-transparent text-ink", // parte clara do degradê final
-  fadeMeio: "bg-transparent text-ink", // azul claro do degradê: a logo escurece para não sumir
-  fadeAzul: "bg-transparent text-white on-dark", // parte azul do degradê
-  azul: "bg-action text-white on-dark", // depois do degradê, para o texto da página não passar por trás
+  topo: "border-white/15 bg-white/10 text-white on-dark", // vidro escuro sobre o vídeo do topo
+  claro: "border-ink/10 bg-bg/80 text-ink shadow-[0_8px_30px_-12px_rgba(27,42,51,0.25)]",
+  azul: "border-white/20 bg-action/85 text-white on-dark shadow-[0_8px_30px_-12px_rgba(15,42,46,0.45)]", // no azul do final
 };
 
 function fundoDoMenu() {
   if (window.scrollY <= 40) return "topo";
   const passagem = document.getElementById("passagem-final");
   const topo = passagem ? passagem.getBoundingClientRect().top : Infinity;
-  if (topo > 48) return "claro";
-  const altura = 36 - topo; // ponto do degradê que está atrás do meio do menu
-  if (altura < 70) return "fadeClaro";
-  if (altura < 175) return "fadeMeio";
-  return topo >= -168 ? "fadeAzul" : "azul"; // a 168px o menu (72px) alcança o título, que começa em 240px
+  // 44px = meio da barra flutuante; vira azul quando esse ponto alcança o azul forte do degradê
+  return 44 - topo >= 175 ? "azul" : "claro";
 }
 
-export function Nav({ content }) {
+// Depois da hero a barra se esconde. Ela volta quando o mouse chega perto do topo da página,
+// quando recebe foco pelo teclado ou, em telas de toque (sem mouse), quando a pessoa rola para cima.
+const ZONA_DO_MOUSE = 100; // px a partir do topo da janela
+
+function passouDaHero() {
+  const hero = document.getElementById("top");
+  return hero ? hero.getBoundingClientRect().bottom <= 80 : window.scrollY > window.innerHeight;
+}
+
+export function Nav({ content, claro = false }) {
   const [open, setOpen] = useState(false);
-  const [fundo, setFundo] = useState("topo");
+  const [fundo, setFundo] = useState(claro ? "claro" : "topo");
+  const [escondida, setEscondida] = useState(false);
+  const [mouseNoTopo, setMouseNoTopo] = useState(false);
+  const [subindo, setSubindo] = useState(false);
+  const [focada, setFocada] = useState(false);
   useEffect(() => {
-    const f = () => setFundo(fundoDoMenu());
+    const temMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let ultimoY = window.scrollY;
+    const f = () => {
+      const f0 = fundoDoMenu();
+      setFundo(claro && f0 === "topo" ? "claro" : f0); // página sem vídeo no topo: menu já começa claro
+      setEscondida(passouDaHero());
+      const y = window.scrollY;
+      if (!temMouse && Math.abs(y - ultimoY) > 6) setSubindo(y < ultimoY);
+      ultimoY = y;
+    };
+    const mover = (e) => setMouseNoTopo(e.clientY <= ZONA_DO_MOUSE);
+    const sair = () => setMouseNoTopo(false);
     f();
     window.addEventListener("scroll", f, { passive: true });
     window.addEventListener("resize", f);
+    if (temMouse) {
+      window.addEventListener("mousemove", mover, { passive: true });
+      document.documentElement.addEventListener("mouseleave", sair);
+    }
     return () => {
       window.removeEventListener("scroll", f);
       window.removeEventListener("resize", f);
+      window.removeEventListener("mousemove", mover);
+      document.documentElement.removeEventListener("mouseleave", sair);
     };
-  }, []);
+  }, [claro]);
+  const visivel = open || focada || !escondida || mouseNoTopo || subindo;
   const estilo = ESTILOS[open ? "claro" : fundo];
   // sobre o azul a logo azul sumiria: usa a versão na cor do fundo
-  const sobreAzul = !open && (fundo === "fadeAzul" || fundo === "azul");
+  const sobreAzul = !open && fundo === "azul";
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e) => e.key === "Escape" && setOpen(false);
@@ -58,11 +83,15 @@ export function Nav({ content }) {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${estilo}`}>
-      <div className="container-s flex h-[72px] items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5" aria-label={`${content.site.name}, início`}>
-          <img src={sobreAzul ? content.site.logoClaro : content.site.logo} alt={content.site.logoAlt} className={`h-9 w-9 ${!open && fundo === "fadeMeio" ? "brightness-50" : ""}`} />
-          <span className={`font-display text-[26px] font-semibold tracking-tight ${sobreAzul ? "text-bg" : ""}`}>{content.site.name}</span>
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-5 md:pt-4">
+      <div
+        onFocus={() => setFocada(true)}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocada(false); }}
+        className={`mx-auto flex h-[60px] max-w-[1180px] items-center justify-between rounded-full border pl-5 pr-2 backdrop-blur-md transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 ease-out motion-reduce:transition-none md:pl-6 ${estilo} ${visivel ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-[calc(100%+24px)] opacity-0"}`}
+      >
+        <a href="/#top" className="flex items-center gap-2.5" aria-label={`${content.site.name}, início`}>
+          <img src={sobreAzul ? content.site.logoClaro : content.site.logo} alt={content.site.logoAlt} className="h-8 w-8" />
+          <span className={`font-display text-[24px] font-semibold tracking-tight ${sobreAzul ? "text-bg" : ""}`}>{content.site.name}</span>
         </a>
         <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
           {content.nav.map((l) => (

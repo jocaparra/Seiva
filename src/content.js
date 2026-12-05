@@ -53,11 +53,9 @@ export const content = {
   },
 
   nav: [
-    { label: "Solução", href: "#solucao" },
-    { label: "Como funciona", href: "#como-funciona" },
-    { label: "Para quem", href: "#para-quem" },
-    { label: "Segurança", href: "#seguranca" },
-    { label: "Contato", href: "#contato" },
+    { label: "Solução", href: "/solucao/" },
+    { label: "Como funciona", href: "/como-funciona/" },
+    { label: "Segurança", href: "/#seguranca" },
   ],
 
   hero: {
@@ -242,10 +240,10 @@ export const content = {
 
   footer: {
     groups: [
-      { title: "Solução", links: [{ label: "Uma equipe de glosas", href: "#solucao" }, { label: "Especialistas", href: "#para-quem" }] },
-      { title: "Como funciona", links: [{ label: "Do diagnóstico ao resultado", href: "#como-funciona" }] },
-      { title: "Segurança", links: [{ label: "Como tratamos seus dados", href: "#seguranca" }] },
-      { title: "Contato", links: [{ label: "Falar com a nossa equipe", href: "#contato", modal: true }] },
+      { title: "Solução", links: [{ label: "Uma equipe de glosas", href: "/#solucao" }, { label: "Especialistas", href: "/#para-quem" }] },
+      { title: "Como funciona", links: [{ label: "Do diagnóstico ao resultado", href: "/#como-funciona" }, { label: "A solução em detalhes", href: "/solucao/" }, { label: "IA e infraestrutura", href: "/como-funciona/" }] },
+      { title: "Segurança", links: [{ label: "Como tratamos seus dados", href: "/#seguranca" }] },
+      { title: "Contato", links: [{ label: "Falar com a nossa equipe", href: "/#contato", modal: true }] },
       // Quando houver o email da Seiva, adicione em "links": { label: "email", href: "mailto:email" }
     ],
     rights: "Todos os direitos reservados.",

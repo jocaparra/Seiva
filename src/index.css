@@ -58,3 +58,18 @@ body { background: #F6F4EE; color: #1B2A33; font-family: Inter, system-ui, sans-
 .art-rise { animation: artRise .6s ease both; }
 .art-pulse { animation: artPulse 3.6s ease-in-out infinite; }
 .art-draw { stroke-dasharray: 1; animation: artDraw 1.4s ease both; }
+
+/* Shrinking hero: --p vem do Hero.jsx (0 no topo, 1 depois de rolar 3/4 da altura) */
+.hero-encolhe { --p: 0; }
+.hero-moldura {
+  transform: scale(calc(1 - 0.1 * var(--p)));
+  transform-origin: 50% 100%;
+  border-radius: calc(32px * var(--p));
+  will-change: transform;
+}
+@media (max-width: 767px) {
+  .hero-moldura {
+    transform: scale(calc(1 - 0.06 * var(--p)));
+    border-radius: calc(24px * var(--p));
+  }
+}
