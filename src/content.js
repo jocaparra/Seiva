@@ -218,6 +218,36 @@ export const content = {
     lgpd: "Tratamos os dados em linha com a Lei Geral de Proteção de Dados (LGPD).",
   },
 
+  // CALCULADORA DE ESTIMATIVA (seção entre Segurança e a chamada final)
+  calculadora: {
+    id: "calculadora",
+    title: "Quanto sua clínica pode recuperar?",
+    intro: "Informe três números da sua operação e veja uma estimativa, em tempo real, do que as glosas custam hoje.",
+    // Hipótese comercial ILUSTRATIVA: parte do que hoje se perde que a Seiva poderia recuperar. Não é resultado medido.
+    hipoteseRecuperacao: 0.7,
+    // Preço da Seiva por mês em R$. Enquanto for null, a calculadora NÃO mostra ROI percentual.
+    precoMensal: null,
+    campos: {
+      faturamento: { label: "Faturamento mensal com convênios", placeholder: "R$ 200.000", max: 1000000000 },
+      glosa: { label: "Taxa média de glosas", inicial: 10, min: 0, max: 30, passo: 0.5, ajuda: "Parte do faturamento que os planos recusam por mês." },
+      recuperacao: { label: "Taxa atual de recuperação de glosas", inicial: 40, min: 0, max: 100, passo: 1, ajuda: "Quanto das glosas sua equipe já consegue reverter hoje." },
+    },
+    vazio: "Informe o faturamento mensal com convênios para ver a estimativa.",
+    destaque: { antes: "Sua clínica pode recuperar até", depois: "por mês com a Seiva." },
+    barra: { recuperado: "Recuperado hoje", potencial: "Potencial com a Seiva", resto: "Segue sem recuperar" },
+    indicadores: {
+      glosado: "Glosas mensais",
+      recuperado: "Recuperado atualmente",
+      perdido: "Dinheiro que a clínica deixa de recuperar",
+      potencial: "Potencial adicional de recuperação com a Seiva",
+    },
+    anual: "Potencial de recuperação em 12 meses",
+    roi: "Retorno estimado sobre o custo da Seiva",
+    cta: "Quero recuperar esse dinheiro",
+    ctaTexto: "Deixe a equipe da Seiva trabalhar na recuperação das suas glosas.",
+    aviso: (pct) => `Estimativa baseada nos números que você informou, não uma garantia de resultado. O potencial com a Seiva considera, como hipótese ilustrativa, a recuperação de ${pct} do valor que hoje deixa de ser recuperado. A recuperação efetiva depende da análise das glosas, dos contratos e das regras de cada operadora.`,
+  },
+
   // SEÇÃO GUARDADA: para mostrar os depoimentos, preencha os itens abaixo e mude "visivel" para true.
   testimonials: {
     visivel: false,
