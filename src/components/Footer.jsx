@@ -7,7 +7,7 @@ export default function Footer({ content }) {
     <footer className="on-dark pb-10 pt-4 baixa:pb-6 baixa:pt-0">
       <div className="container-s">
         <div className="grid gap-12 border-t border-white/25 pt-12 lg:grid-cols-[1.2fr_2fr] baixa:pt-8">
-          <a href="#top" className="flex items-center gap-3 self-start" aria-label={`${content.site.name}, início`}>
+          <a href="/#top" className="flex items-center gap-3 self-start" aria-label={`${content.site.name}, início`}>
             <img src={content.site.logoClaro} alt={content.site.logoAlt} loading="lazy" className="h-12 w-12" />
             <span className="font-display text-[34px] font-semibold tracking-tight text-bg">{content.site.name}</span>
           </a>
