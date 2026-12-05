@@ -87,7 +87,7 @@ export function Nav({ content, claro = false }) {
       <div
         onFocus={() => setFocada(true)}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocada(false); }}
-        className={`mx-auto flex h-[60px] max-w-[1180px] items-center justify-between rounded-full border pl-5 pr-2 backdrop-blur-md transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 ease-out motion-reduce:transition-none md:pl-6 ${estilo} ${visivel ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-[calc(100%+24px)] opacity-0"}`}
+        className={`nav-pilula mx-auto flex h-[60px] max-w-[1180px] items-center justify-between border pl-5 pr-2 backdrop-blur-md transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 ease-out motion-reduce:transition-none md:pl-6 ${estilo} ${visivel ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-[calc(100%+24px)] opacity-0"}`}
       >
         <a href="/#top" className="flex items-center gap-2.5" aria-label={`${content.site.name}, início`}>
           <img src={sobreAzul ? content.site.logoClaro : content.site.logo} alt={content.site.logoAlt} className="h-8 w-8" />
