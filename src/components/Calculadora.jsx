@@ -147,7 +147,6 @@ export default function Calculadora({ content }) {
   const [recuperacao, setRecuperacao] = useState(f.recuperacao.inicial);
   const r = calcular({ faturamento: faturamento ?? 0, glosa, recuperacao, hipotese: c.hipoteseRecuperacao, precoMensal: c.precoMensal });
   const temResultado = faturamento !== null && faturamento > 0;
-  const hipotesePct = `${Math.round(c.hipoteseRecuperacao * 100)}%`;
 
   // leitores de tela ouvem só o resultado final, depois que a pessoa para de digitar
   const [anuncio, setAnuncio] = useState("");
@@ -228,7 +227,6 @@ export default function Calculadora({ content }) {
           </Reveal>
         </div>
 
-        <p className="mt-6 max-w-[56rem] text-[14px] text-mute">{c.aviso(hipotesePct)}</p>
       </div>
     </section>
   );
