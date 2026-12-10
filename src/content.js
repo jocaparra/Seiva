@@ -245,7 +245,6 @@ export const content = {
     roi: "Retorno estimado sobre o custo da Seiva",
     cta: "Quero recuperar esse dinheiro",
     ctaTexto: "Deixe a equipe da Seiva trabalhar na recuperação das suas glosas.",
-    aviso: (pct) => `Estimativa baseada nos números que você informou, não uma garantia de resultado. O potencial com a Seiva considera, como hipótese ilustrativa, a recuperação de ${pct} do valor que hoje deixa de ser recuperado. A recuperação efetiva depende da análise das glosas, dos contratos e das regras de cada operadora.`,
   },
 
   // SEÇÃO GUARDADA: para mostrar os depoimentos, preencha os itens abaixo e mude "visivel" para true.
