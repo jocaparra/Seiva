@@ -100,7 +100,7 @@ export default function Demo({ content }) {
         <Reveal as="h2" id="demo-t" className="h-section max-w-[26ch]">{d.title}</Reveal>
         <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:mt-[5svh]">
           {blocks.map(({ data, node }, i) => (
-            <Reveal key={data.title} delay={i * 100} className="rounded-3xl bg-soft p-6 md:p-10 baixa:p-6">
+            <Reveal key={data.title} delay={i * 100} className={`grainy ${i % 2 ? "grainy-b" : ""} rounded-3xl p-6 md:p-10 baixa:p-6`}>
               <h3 className="font-display text-[30px] font-medium leading-tight text-ink md:text-[36px] baixa:text-[28px]">{data.title}</h3>
               <p className="mt-3 max-w-[30rem] text-ink">{data.text}</p>
               <div className="mt-8 baixa:mt-4">

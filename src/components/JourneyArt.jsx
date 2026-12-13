@@ -134,7 +134,6 @@ export default function JourneyArt({ id, label }) {
   if (!Comp) return null;
   return (
     <svg viewBox="0 0 640 480" role="img" aria-label={label} className="aspect-[4/3] w-full animate-[fadeIn_.5s_ease]">
-      <rect width="640" height="480" fill={C.soft} />
       <Comp />
     </svg>
   );
