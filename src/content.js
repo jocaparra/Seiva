@@ -12,6 +12,9 @@ export const content = {
     logoClaro: "/logo-claro.svg", // mesma logo na cor do fundo, usada sobre o azul do final da página
     logoAlt: "Logo da Seiva, uma árvore azul em três camadas",
     year: 2026,
+    // Todos os botões "Falar com a nossa equipe" abrem este WhatsApp (DDI 55 + DDD + número, só dígitos).
+    whatsapp: "5519999560806",
+    whatsappMensagem: "Olá! Vim pelo site da Seiva e gostaria de falar com a equipe.",
   },
 
   cta: "Falar com a nossa equipe",
@@ -272,7 +275,7 @@ export const content = {
       { title: "Solução", links: [{ label: "Uma equipe de glosas", href: "/#solucao" }, { label: "Especialistas", href: "/#para-quem" }] },
       { title: "Como funciona", links: [{ label: "Do diagnóstico ao resultado", href: "/#como-funciona" }, { label: "A solução em detalhes", href: "/solucao/" }, { label: "IA e infraestrutura", href: "/como-funciona/" }] },
       { title: "Segurança", links: [{ label: "Como tratamos seus dados", href: "/#seguranca" }] },
-      { title: "Contato", links: [{ label: "Falar com a nossa equipe", href: "/#contato", modal: true }] },
+      { title: "Contato", links: [{ label: "Falar com a nossa equipe", href: "/#contato", whatsapp: true }] },
       // Quando houver o email da Seiva, adicione em "links": { label: "email", href: "mailto:email" }
     ],
     rights: "Todos os direitos reservados.",

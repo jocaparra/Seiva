@@ -45,12 +45,14 @@ export function Reveal({ as: Tag = "div", delay = 0, className = "", style, chil
   );
 }
 
+// Link do WhatsApp da equipe (wa.me), com uma mensagem inicial
+export const linkWhatsapp = (site) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMensagem)}`;
+
 export function CtaButton({ className = "btn-primary", children, content }) {
-  const { open } = useModal();
   return (
-    <button type="button" onClick={open} className={className}>
+    <a href={linkWhatsapp(content.site)} target="_blank" rel="noopener noreferrer" className={className}>
       {children ?? content.cta}
-    </button>
+    </a>
   );
 }
 
