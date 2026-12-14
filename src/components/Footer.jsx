@@ -1,8 +1,7 @@
-import { useModal } from "./shared.jsx";
+import { linkWhatsapp } from "./shared.jsx";
 
 export default function Footer({ content }) {
   const f = content.footer;
-  const { open } = useModal();
   return (
     <footer className="on-dark pb-10 pt-4 baixa:pb-6 baixa:pt-0">
       <div className="container-s">
@@ -18,7 +17,7 @@ export default function Footer({ content }) {
                 <ul className="mt-4 space-y-3">
                   {g.links.map((l) => (
                     <li key={l.label}>
-                      <a href={l.href} onClick={l.modal ? (e) => { e.preventDefault(); open(); } : undefined} className="text-[16px] text-white/90 hover:text-white hover:underline">{l.label}</a>
+                      <a href={l.whatsapp ? linkWhatsapp(content.site) : l.href} {...(l.whatsapp ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-[16px] text-white/90 hover:text-white hover:underline">{l.label}</a>
                     </li>
                   ))}
                 </ul>
