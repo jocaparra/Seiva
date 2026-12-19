@@ -17,16 +17,10 @@ export default {
         mute: "#5A6B75",
         line: "#D5DCE2",
         deep: "#0F2A2E",
-        // landing v4
-        papel: "#f5f3ef", areia: "#e1dacb", cartao: "#e8e5dc", linha: "#cbc7bb", tinta: "#171715", cinza: "#5d5b55", rodape: "#d8d5cc",
       },
       fontFamily: {
         display: ["Inter", "system-ui", "sans-serif"], // títulos
         sans: ["Inter", "system-ui", "sans-serif"],
-        // landing v4: SF Pro / SF Compact (instaladas no computador; nos demais cai na fonte do sistema)
-        sfp: ['"SF Pro Text"', '"SF Pro"', "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
-        sfd: ['"SF Pro Display"', '"SF Pro"', "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
-        sfc: ['"SF Compact"', "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
       },
       keyframes: {
         halo: {

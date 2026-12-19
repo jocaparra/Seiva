@@ -128,8 +128,3 @@ body { background: #F6F4EE; color: #1B2A33; font-family: Inter, system-ui, sans-
 .grainy-c { --m1: 50% 0%; --m2: 100% 70%; --m3: 0% 100%; }
 /* Moldura azul do vídeo: o mesmo ruído por cima do degradê que já existe */
 .grainy-azul { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(135deg,#2F6DB5 0%,#4890D6 45%,#CFE0F5 100%); background-blend-mode: soft-light, normal; }
-
-/* Landing v4 (src/home): ajustes restritos à página inicial */
-.home-v4, .home-v4 * { corner-shape: round; }
-.home-v4 main p { transform: translateY(1px); }
-.home-v4 main h1 { transform: translateY(2px); }
