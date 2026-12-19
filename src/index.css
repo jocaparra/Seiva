@@ -112,19 +112,14 @@ body { background: #F6F4EE; color: #1B2A33; font-family: Inter, system-ui, sans-
 .faixa:focus-visible::-webkit-slider-thumb { outline: 3px solid #2F6DB5; outline-offset: 2px; }
 .faixa:focus-visible::-moz-range-thumb { outline: 3px solid #2F6DB5; outline-offset: 2px; }
 
-/* Cards com degradê granulado: manchas de azul sobre uma base clara e ruído fino por cima.
+/* Cards com degradê granulado: manchas de azul sobre uma base clara.
    O texto continua em tinta escura sobre tons claros (contraste alto). Três variações mudam a posição das manchas. */
 .grainy {
-  --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-color: #BBD7F3;
   background-image:
-    var(--ruido),
     radial-gradient(90% 80% at var(--m1, 0% 0%), #F6F9FE 0%, rgba(246,249,254,0) 62%),
     radial-gradient(85% 85% at var(--m2, 100% 100%), #76ACE1 0%, rgba(118,172,225,0) 65%),
     radial-gradient(60% 60% at var(--m3, 100% 0%), #E0ECFA 0%, rgba(224,236,250,0) 70%);
-  background-blend-mode: soft-light, normal, normal, normal;
 }
 .grainy-b { --m1: 100% 0%; --m2: 0% 100%; --m3: 0% 0%; }
 .grainy-c { --m1: 50% 0%; --m2: 100% 70%; --m3: 0% 100%; }
-/* Moldura azul do vídeo: o mesmo ruído por cima do degradê que já existe */
-.grainy-azul { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(135deg,#2F6DB5 0%,#4890D6 45%,#CFE0F5 100%); background-blend-mode: soft-light, normal; }

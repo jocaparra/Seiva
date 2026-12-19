@@ -56,9 +56,9 @@ export const content = {
   },
 
   nav: [
-    { label: "Solução", href: "/solucao/" },
-    { label: "Como funciona", href: "/como-funciona/" },
+    { label: "Como funciona", href: "/#como-funciona" },
     { label: "Segurança", href: "/#seguranca" },
+    { label: "Calculadora", href: "/#calculadora" },
   ],
 
   hero: {
@@ -95,72 +95,6 @@ export const content = {
       ligarSom: "Assistir ao vídeo com som",
       desligarSom: "Desligar o som do vídeo",
       descricao: "Vídeo: como a Seiva recupera glosas",
-    },
-  },
-
-  // SEÇÃO GUARDADA: não aparece no site. Para reativar, descomente <Team /> em src/App.jsx.
-  team: {
-    id: "especialistas",
-    title: "Especialistas de verdade, com IA do lado deles.",
-    people: [
-      {
-        role: "Auditor médico",
-        text: "Lê o caso clínico e escreve a justificativa que o plano precisa aceitar.",
-        photo: "", // [TROCAR] retrato
-        alt: "[TROCAR] Retrato de um auditor médico da Seiva",
-      },
-      {
-        role: "Auditor de enfermagem",
-        text: "Confere prontuário e procedimentos para provar que o atendimento aconteceu como foi cobrado.",
-        photo: "",
-        alt: "[TROCAR] Retrato de uma auditora de enfermagem da Seiva",
-      },
-      {
-        role: "Faturista sênior",
-        text: "Corrige a conta, monta o recurso e cuida de cada prazo até o pagamento.",
-        photo: "",
-        alt: "[TROCAR] Retrato de uma faturista sênior da Seiva",
-      },
-      {
-        role: "Especialista em contratos com os planos",
-        text: "Conhece as regras de cada operadora e sabe quando a glosa vai contra o que foi combinado.",
-        photo: "",
-        alt: "[TROCAR] Retrato de uma especialista em contratos da Seiva",
-      },
-    ],
-  },
-
-  demo: {
-    title: "A máquina lê. As pessoas decidem.",
-    ai: {
-      title: "A IA analisa",
-      text: "Cada glosa é lida, e a lista chega organizada por valor, chance de reversão e prazo.",
-      video: "", // [TROCAR] vídeo curto em loop (se vazio, usa a animação em código)
-      headers: { item: "Glosa", value: "Valor", chance: "Chance", deadline: "Prazo" },
-      // Dados fictícios só para a animação. [TROCAR] ou mantenha como exemplo.
-      rows: [
-        { item: "Glosa A", value: "R$ 1.200", chance: "Média", deadline: "20 dias", rank: 3 },
-        { item: "Glosa B", value: "R$ 8.400", chance: "Alta", deadline: "5 dias", rank: 0 },
-        { item: "Glosa C", value: "R$ 640", chance: "Baixa", deadline: "30 dias", rank: 4 },
-        { item: "Glosa D", value: "R$ 3.900", chance: "Alta", deadline: "12 dias", rank: 1 },
-        { item: "Glosa E", value: "R$ 2.100", chance: "Média", deadline: "9 dias", rank: 2 },
-      ],
-      sortedLabel: "Organizado por prioridade",
-      readingLabel: "Lendo glosas...",
-    },
-    experts: {
-      title: "Especialistas assinam",
-      text: "Cada defesa é revisada por um auditor, que confere, ajusta e aprova antes de ir para o plano.",
-      video: "", // [TROCAR] vídeo curto em loop (se vazio, usa a animação em código)
-      docTitle: "Defesa de glosa",
-      docLines: [
-        "Procedimento realizado conforme a indicação clínica.",
-        "Prontuário e laudo anexados ao recurso.",
-        "Cobrança prevista no contrato com o plano.",
-      ],
-      checks: ["Caso clínico conferido", "Contrato conferido", "Prazo conferido"],
-      approved: "Aprovado pelo auditor",
-      reviewing: "Em revisão",
     },
   },
 
@@ -272,8 +206,8 @@ export const content = {
 
   footer: {
     groups: [
-      { title: "Solução", links: [{ label: "Uma equipe de glosas", href: "/#solucao" }, { label: "Especialistas", href: "/#para-quem" }] },
-      { title: "Como funciona", links: [{ label: "Do diagnóstico ao resultado", href: "/#como-funciona" }, { label: "A solução em detalhes", href: "/solucao/" }, { label: "IA e infraestrutura", href: "/como-funciona/" }] },
+      { title: "Solução", links: [{ label: "Uma equipe de glosas", href: "/#solucao" }] },
+      { title: "Como funciona", links: [{ label: "Do diagnóstico ao resultado", href: "/#como-funciona" }, { label: "Calculadora", href: "/#calculadora" }] },
       { title: "Segurança", links: [{ label: "Como tratamos seus dados", href: "/#seguranca" }] },
       { title: "Contato", links: [{ label: "Falar com a nossa equipe", href: "/#contato", whatsapp: true }] },
       // Quando houver o email da Seiva, adicione em "links": { label: "email", href: "mailto:email" }
