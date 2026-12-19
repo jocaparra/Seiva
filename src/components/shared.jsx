@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 export const ModalContext = createContext({ open: () => {} });
 export const useModal = () => useContext(ModalContext);
@@ -48,11 +49,22 @@ export function Reveal({ as: Tag = "div", delay = 0, className = "", style, chil
 // Link do WhatsApp da equipe (wa.me), com uma mensagem inicial
 export const linkWhatsapp = (site) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMensagem)}`;
 
-export function CtaButton({ className = "btn-primary", children, content }) {
+export function CtaButton({ className, children, content, size = "lg" }) {
   return (
-    <a href={linkWhatsapp(content.site)} target="_blank" rel="noopener noreferrer" className={className}>
-      {children ?? content.cta}
-    </a>
+    <Button asChild size={size} className={className}>
+      <a href={linkWhatsapp(content.site)} target="_blank" rel="noopener noreferrer">
+        {children ?? content.cta}
+      </a>
+    </Button>
+  );
+}
+
+// Título em duas cores: a primeira parte escura, a segunda cinza.
+export function Titulo({ partes, as: Tag = "h2", className = "h-section" }) {
+  return (
+    <Reveal as={Tag} className={className}>
+      {partes[0]}{partes[1] ? <> <span className="text-mute">{partes[1]}</span></> : null}
+    </Reveal>
   );
 }
 

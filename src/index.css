@@ -2,52 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    /* variáveis do shadcn/ui com as cores da Seiva (H S L) */
+    --background: 45 31% 95%;            /* #F6F4EE */
+    --foreground: 203 31% 15%;           /* #1B2A33 */
+    --card: 0 0% 100%;
+    --card-foreground: 203 31% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 203 31% 15%;
+    --primary: 212 59% 45%;              /* #2F6DB5 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213 64% 95%;            /* #E8F0FA */
+    --secondary-foreground: 212 59% 34%;
+    --muted: 213 64% 95%;
+    --muted-foreground: 202 13% 41%;     /* #5A6B75 */
+    --accent: 213 64% 95%;
+    --accent-foreground: 203 31% 15%;
+    --destructive: 4 76% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 208 18% 86%;               /* #D5DCE2 */
+    --input: 208 18% 74%;
+    --ring: 212 59% 45%;
+    --radius: 0.75rem;
+  }
+  * { @apply border-border; }
+}
+
 html { scroll-behavior: smooth; }
-body { background: #F6F4EE; color: #1B2A33; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { background: #F6F4EE; color: #1B2A33; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 @media (min-width: 768px) { body { font-size: 18px; } }
 
-:focus-visible { outline: 3px solid #2F6DB5; outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid #2F6DB5; outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: #BBD7F3; }
 
 @layer components {
-  .container-s { @apply mx-auto w-full max-w-[1280px] px-5 md:px-8; }
-  /* Respiro igual em todas as seções; ao clicar no menu, o título para um pouco abaixo da barra (72px) */
-  .secao { @apply py-12 md:py-14; scroll-margin-top: 56px; }
-  @screen lg { .secao { padding-block: 72px; scroll-margin-top: 40px; } }
-  /* Passagem suave do creme da página para o azul do final (mesmos azuis da moldura do vídeo) */
-  .passagem-final { background: linear-gradient(to bottom, #F6F4EE 0, #E5EBF1 40px, #CFE0F5 80px, #A5C8ED 115px, #76ACE1 150px, #4890D6 190px, #3A7DC5 230px, #2F6DB5 270px); }
-  .h-display { @apply font-display font-medium tracking-[-0.02em] leading-[1.05] text-ink; font-size: clamp(2.5rem, 7vw, 5.25rem); }
-  .h-section { @apply font-display font-medium tracking-[-0.02em] leading-[1.08] text-ink; font-size: clamp(2rem, 4.6vw, 3.5rem); }
-  .btn { @apply inline-flex items-center justify-center rounded-[12px] px-6 py-3.5 text-[16px] font-medium transition duration-200 active:scale-[0.98]; }
-  .btn-primary { @apply btn bg-action text-white hover:bg-actionDark; }
-  .btn-outline { @apply btn border border-ink/40 text-ink hover:bg-ink hover:text-white; }
-  .btn-light { @apply btn bg-white text-deep hover:bg-soft; }
+  /* coluna central com linhas finas nas laterais */
+  .container-s { @apply mx-auto w-full max-w-[1200px] px-5 md:px-12; }
+  .moldura { @apply mx-auto w-full max-w-[1200px] border-line lg:border-x; }
+  .secao { @apply border-t border-line py-16 md:py-24; scroll-margin-top: 64px; }
+  .h-section { @apply max-w-[24ch] font-display font-medium leading-[1.1] tracking-[-0.025em] text-ink; font-size: clamp(2rem, 4.2vw, 3.25rem); text-wrap: balance; }
   .arrow-btn { @apply grid h-12 w-12 place-items-center rounded-full border border-ink/30 text-ink transition hover:bg-ink hover:text-white disabled:opacity-40; }
 }
 
 /* Entrada ao rolar (só quando há JS e o usuário aceita movimento) */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--d, 0ms); }
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0ms); }
   .js .reveal.in { opacity: 1; transform: none; }
 }
 
-/* Faixa de logos */
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
-  .marquee-dup { display: none; }
-  html { scroll-behavior: auto; }
-}
-
-/* Demonstrações */
-.glosa-row { transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .5s ease; }
-@media (prefers-reduced-motion: reduce) { .glosa-row, .fade-step { transition: none !important; } }
-.fade-step { transition: opacity .5s ease, transform .5s ease; }
-
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; } }
 
 /* Ilustrações das etapas */
 @keyframes artGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -59,67 +63,8 @@ body { background: #F6F4EE; color: #1B2A33; font-family: Inter, system-ui, sans-
 .art-pulse { animation: artPulse 3.6s ease-in-out infinite; }
 .art-draw { stroke-dasharray: 1; animation: artDraw 1.4s ease both; }
 
-/* Shrinking hero: --p vem do Hero.jsx (0 no topo, 1 depois de rolar 3/4 da altura) */
-.hero-encolhe { --p: 0; }
-.hero-moldura {
-  transform: scale(calc(1 - 0.1 * var(--p)));
-  transform-origin: 50% 100%;
-  border-radius: calc(32px * var(--p));
-  will-change: transform;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .art-pulse { animation: none; opacity: 0; }
 }
-@media (max-width: 767px) {
-  .hero-moldura {
-    transform: scale(calc(1 - 0.06 * var(--p)));
-    border-radius: calc(24px * var(--p));
-  }
-}
-
-/* Menu flutuante: retângulo de cantos suaves (18px); o botão de dentro acompanha a curva (10px) */
-.nav-pilula { border-radius: 18px; }
-.nav-pilula .btn-primary, .nav-pilula .btn-light { border-radius: 10px; }
-
-/* Cantos estilo Apple (squircle): curva contínua em vez de arco de círculo.
-   Só onde o navegador entende corner-shape; nos outros ficam os cantos redondos de antes.
-   O squircle "corta" menos o canto, então os raios sobem ~1,5x para manter o tamanho visual. */
-@supports (corner-shape: squircle) {
-  *, *::before, *::after { corner-shape: squircle; }
-  /* círculos (números, ícones, menu do celular) continuam redondos */
-  .rounded-full { corner-shape: round; }
-  /* menu flutuante e botões: retângulo levemente arredondado (squircle), raios 1,5x */
-  .nav-pilula, .btn, .btn-primary, .btn-light, .btn-outline { corner-shape: squircle; }
-  .nav-pilula { border-radius: 27px; }
-  .btn, .btn-primary, .btn-light, .btn-outline { border-radius: 18px; }
-  .nav-pilula .btn-primary, .nav-pilula .btn-light { border-radius: 15px; }
-  .rounded-lg { border-radius: 12px; }
-  .rounded-xl { border-radius: 18px; }
-  .rounded-2xl { border-radius: 24px; }
-  .rounded-3xl { border-radius: 36px; }
-  .rounded-\[28px\] { border-radius: 42px; }
-  .rounded-\[48px\] { border-radius: 72px; }
-  .hero-moldura { border-radius: calc(48px * var(--p)); }
-  @media (max-width: 767px) { .hero-moldura { border-radius: calc(36px * var(--p)); } }
-}
-
-/* Controle deslizante da calculadora: trilho fino, parte preenchida em azul e alça branca */
-.faixa { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; cursor: pointer; }
-.faixa::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(to right, #2F6DB5 var(--preenchido, 0%), #D5DCE2 var(--preenchido, 0%)); }
-.faixa::-moz-range-track { height: 6px; border-radius: 99px; background: #D5DCE2; }
-.faixa::-moz-range-progress { height: 6px; border-radius: 99px; background: #2F6DB5; }
-.faixa::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; border: 2px solid #2F6DB5; box-shadow: 0 2px 6px rgba(27,42,51,.2); transition: transform .15s; }
-.faixa::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid #2F6DB5; box-shadow: 0 2px 6px rgba(27,42,51,.2); }
-.faixa:active::-webkit-slider-thumb { transform: scale(1.12); }
-.faixa:focus-visible { outline: none; }
-.faixa:focus-visible::-webkit-slider-thumb { outline: 3px solid #2F6DB5; outline-offset: 2px; }
-.faixa:focus-visible::-moz-range-thumb { outline: 3px solid #2F6DB5; outline-offset: 2px; }
-
-/* Cards com degradê granulado: manchas de azul sobre uma base clara.
-   O texto continua em tinta escura sobre tons claros (contraste alto). Três variações mudam a posição das manchas. */
-.grainy {
-  background-color: #BBD7F3;
-  background-image:
-    radial-gradient(90% 80% at var(--m1, 0% 0%), #F6F9FE 0%, rgba(246,249,254,0) 62%),
-    radial-gradient(85% 85% at var(--m2, 100% 100%), #76ACE1 0%, rgba(118,172,225,0) 65%),
-    radial-gradient(60% 60% at var(--m3, 100% 0%), #E0ECFA 0%, rgba(224,236,250,0) 70%);
-}
-.grainy-b { --m1: 100% 0%; --m2: 0% 100%; --m3: 0% 0%; }
-.grainy-c { --m1: 50% 0%; --m2: 100% 70%; --m3: 0% 100%; }

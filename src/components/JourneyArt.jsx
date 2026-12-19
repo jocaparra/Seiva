@@ -23,7 +23,7 @@ function Diagnostico() {
   return (
     <Frame title="Diagnóstico gratuito">
       <rect x="68" y="96" width="504" height="96" rx="16" fill={C.action} />
-      <text x="92" y="130" fontSize="16" fill="#fff" style={T}>Dinheiro para recuperar</text>
+      <text x="92" y="130" fontSize="16" fill="#fff" style={T}>Valor em análise</text>
       <rect x="92" y="146" width="190" height="22" rx="11" fill="#fff" opacity=".95" />
       <g transform="translate(520 144)">
         <circle r="26" fill="#fff" opacity=".18" />
@@ -61,14 +61,14 @@ function Recuperacao() {
       <g transform="translate(68 388)">
         <rect width="504" height="40" rx="12" fill={C.soft} />
         <rect x="16" y="15" width="220" height="10" rx="5" fill={C.brand} />
-        <text x="488" y="26" fontSize="14" textAnchor="end" fill={C.ink} style={T}>Defesa assinada por especialista</text>
+        <text x="488" y="26" fontSize="14" textAnchor="end" fill={C.ink} style={T}>Revisado por uma pessoa</text>
       </g>
     </Frame>
   );
 }
 
 function Operacao() {
-  const nodes = [["Glosa chega", 0], ["IA analisa", 1], ["Especialista assina", 2], ["Dinheiro volta", 3]];
+  const nodes = [["Glosa chega", 0], ["IA analisa", 1], ["Pessoa revisa", 2], ["Plano responde", 3]];
   return (
     <Frame title="Operação contínua">
       <path d="M130 190H510" stroke={C.line} strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />
@@ -90,7 +90,7 @@ function Operacao() {
       <path d="M130 304l10-14 10 14" stroke={C.brand} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <rect x="170" y="372" width="300" height="48" rx="24" fill={C.soft} />
       <image href="/logo.svg" x="188" y="380" width="32" height="32" />
-      <text x="232" y="402" fontSize="15" fill={C.ink} style={T}>A Seiva cuida de tudo, sem parar</text>
+      <text x="232" y="402" fontSize="15" fill={C.ink} style={T}>A cada nova glosa, o mesmo cuidado</text>
     </Frame>
   );
 }
@@ -121,7 +121,7 @@ function Prevencao() {
         <rect width="504" height="84" rx="16" fill={C.deep} />
         <image href="/logo.svg" x="20" y="22" width="40" height="40" />
         <text x="76" y="40" fontSize="16" fontWeight="600" fill="#fff" style={T}>Ajuste no faturamento</text>
-        <text x="76" y="62" fontSize="14" fill="#BBD7F3" style={T}>Menos glosas na origem, mais receita no caixa</text>
+        <text x="76" y="62" fontSize="14" fill="#BBD7F3" style={T}>Para evitar que a glosa se repita</text>
       </g>
     </Frame>
   );

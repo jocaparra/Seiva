@@ -65,7 +65,7 @@ export default function DemoVideo({ video }) {
   };
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-2xl bg-bg shadow-[0_24px_60px_rgba(15,42,46,0.28)] md:rounded-3xl">
+    <div className="relative aspect-video overflow-hidden rounded-2xl bg-bg md:rounded-3xl">
       <video ref={ref} className="h-full w-full" src={video.src} poster={video.poster} preload="none" playsInline muted={!comSom} loop={!comSom} onEnded={aoTerminar} aria-label={video.descricao} />
       {/* área de clique invisível sobre o vídeo inteiro; teclado e leitor de tela usam o botão do ícone */}
       <div onClick={alternar} aria-hidden="true" className="absolute inset-0 cursor-pointer" />

@@ -2,14 +2,12 @@
 // SEIVA: TODO O CONTEÚDO EDITÁVEL DA PÁGINA FICA AQUI.
 // Troque textos, links de vídeo, imagens e logos sem mexer nos componentes.
 // Tudo que está marcado com [TROCAR] precisa ser preenchido por você.
-// Imagem vazia ("") mostra um espaço reservado cinza com o aviso [TROCAR].
 // =====================================================================
 
 export const content = {
   site: {
     name: "Seiva",
     logo: "/logo.svg", // [TROCAR] por /logo.png quando enviar a logo oficial (coloque o arquivo na pasta public)
-    logoClaro: "/logo-claro.svg", // mesma logo na cor do fundo, usada sobre o azul do final da página
     logoAlt: "Logo da Seiva, uma árvore azul em três camadas",
     year: 2026,
     // Todos os botões "Falar com a nossa equipe" abrem este WhatsApp (DDI 55 + DDD + número, só dígitos).
@@ -19,6 +17,7 @@ export const content = {
 
   cta: "Falar com a nossa equipe",
 
+  // FORMULÁRIO GUARDADO (sem uso: o contato é só pelo WhatsApp).
   // Para ligar o formulário: cole aqui o endereço do app da Web do Google (script em google-apps-script/formulario.gs).
   // Se ficar vazio, o envio é apenas simulado e os dados aparecem no console do navegador.
   form: {
@@ -49,25 +48,18 @@ export const content = {
     error: "Não foi possível enviar agora. Tente novamente em instantes.",
   },
 
-  announcement: {
-    text: "[TROCAR] Estamos abrindo vagas para clínicas piloto em Campinas e região",
-    link: "#contato",
-    linkLabel: "Saiba como participar",
-  },
-
   nav: [
-    { label: "Como funciona", href: "/#como-funciona" },
-    { label: "Segurança", href: "/#seguranca" },
-    { label: "Calculadora", href: "/#calculadora" },
+    { label: "Como funciona", href: "#como-funciona" },
+    { label: "Segurança", href: "#seguranca" },
+    { label: "Perguntas", href: "#perguntas" },
   ],
+  menu: { abrir: "Abrir menu", titulo: "Menu", principal: "Principal", pular: "Ir para o conteúdo" },
 
+  // Títulos em duas partes: a primeira aparece escura, a segunda cinza.
   hero: {
-    title: "Você cuida dos pacientes.\nA Seiva cuida das glosas.",
-    subtitle: "IA e auditores recuperam o dinheiro que os planos de saúde recusaram. Você só paga pelo resultado.",
-    video: "/media/hero.mp4",
-    videoMobile: "", // [TROCAR] versão leve para celular (mp4 menor, ex.: 720 px de largura)
-    poster: "/media/hero-poster.jpg",
-    posterAlt: "",
+    title: ["Você cuida dos pacientes.", "A Seiva cuida das glosas."],
+    subtitle: "Preparamos os recursos das suas glosas, uma pessoa revisa, e você só paga sobre o que o convênio pagar.",
+    secundario: { label: "Ver como funciona", href: "#como-funciona" },
   },
 
   // BLOCO GUARDADO: para os apoiadores voltarem ao hero, abaixo do botão, mude "visivel" para true.
@@ -84,60 +76,77 @@ export const content = {
     ],
   },
 
+  janela: {
+    titulo: "Glosas para analisar",
+    selo: "Exemplo com dados fictícios",
+    colunas: ["Guia", "Valor", "Situação", "Prazo"],
+    // Dados fictícios. "tom" define a cor do selo: "acao", "alerta" ou "medico".
+    linhas: [
+      { guia: "EXEMPLO-001", valor: "R$ 180,00", situacao: "Recorrer", tom: "acao", prazo: "05/01/2027" },
+      { guia: "EXEMPLO-002", valor: "R$ 95,50", situacao: "Falta documento", tom: "alerta", prazo: "12/01/2027" },
+      { guia: "EXEMPLO-003", valor: "R$ 420,00", situacao: "Revisão médica", tom: "medico", prazo: "12/01/2027" },
+    ],
+  },
+
   value: {
-    id: "solucao",
-    title: "Uma equipe de glosas que trabalha por você, e não um software para você operar.",
-    // Vídeo de demonstração. Para trocar, substitua os arquivos em public/media.
+    id: "demonstracao",
+    title: ["Uma equipe de glosas que trabalha por você,", "e não um software para você operar."],
+    legenda: "Exemplo com dados fictícios",
     video: {
       src: "/media/seiva-demo.mp4",
       poster: "/media/seiva-demo-poster.jpg",
       // lidos por leitores de tela na área de clique do vídeo
       ligarSom: "Assistir ao vídeo com som",
       desligarSom: "Desligar o som do vídeo",
-      descricao: "Vídeo: como a Seiva recupera glosas",
+      descricao: "Vídeo: como a Seiva trabalha as glosas",
     },
   },
 
   journey: {
     id: "como-funciona",
-    title: "Do diagnóstico ao resultado",
-    prev: "Etapa anterior",
-    next: "Próxima etapa",
+    title: ["Como funciona.", "Do diagnóstico ao resultado."],
+    legenda: "Desenho ilustrativo",
     steps: [
       {
         title: "Diagnóstico gratuito",
-        art: "diagnostico", // ilustração em código; preencha "image" para usar uma imagem sua
-        text: "Analisamos o seu histórico de glosas e mostramos quanto dinheiro existe para recuperar e onde estão os motivos de recusa.",
-        image: "", // [TROCAR] imagem de tela ou ilustração
-        alt: "Ilustração de um painel com o dinheiro a recuperar e os motivos de recusa",
+        art: "diagnostico",
+        text: "Analisamos o seu histórico de glosas e mostramos o que foi glosado, por quê e o que vale recorrer.",
+        alt: "Ilustração de um painel com os motivos de recusa",
       },
       {
-        title: "Recuperação das glosas passadas",
-        art: "recuperacao", // ilustração em código; preencha "image" para usar uma imagem sua
-        text: "Montamos e enviamos os recursos das glosas que ainda estão dentro do prazo, com defesa assinada por especialista.",
-        image: "",
-        alt: "Ilustração de glosas passadas sendo recuperadas, do recurso enviado ao pagamento",
+        title: "Recursos das glosas dentro do prazo",
+        art: "recuperacao",
+        text: "Preparamos os recursos das glosas que ainda estão no prazo do contrato. Uma pessoa revisa cada um, e o envio segue pelo canal do convênio, com a sua autorização.",
+        alt: "Ilustração do andamento de um recurso, do envio à resposta do plano",
       },
       {
-        title: "Operação contínua",
-        art: "operacao", // ilustração em código; preencha "image" para usar uma imagem sua
-        text: "A Seiva passa a cuidar das glosas novas conforme elas chegam, sem que a sua equipe precise operar uma ferramenta.",
-        image: "",
-        alt: "Ilustração do ciclo contínuo: a glosa chega, a IA analisa, o especialista assina e o dinheiro volta",
+        title: "Acompanhamento das novas glosas",
+        art: "operacao",
+        text: "Cuidamos das glosas novas conforme elas chegam, acompanhamos os prazos e conferimos o que o convênio pagou.",
+        alt: "Ilustração do ciclo: a glosa chega, a IA analisa, uma pessoa revisa e o plano responde",
       },
       {
         title: "Prevenção e relatórios",
-        art: "prevencao", // ilustração em código; preencha "image" para usar uma imagem sua
-        text: "Mostramos por que as glosas acontecem e o que mudar no faturamento para que elas aconteçam menos.",
-        image: "",
-        alt: "Ilustração de um gráfico com menos glosas ao longo do tempo e um relatório com ajustes",
+        art: "prevencao",
+        text: "Mostramos por que as glosas acontecem e o que mudar no faturamento para que aconteçam menos.",
+        alt: "Ilustração de um gráfico de glosas ao longo do tempo e um relatório com ajustes",
       },
+    ],
+  },
+
+  revisao: {
+    id: "quem-revisa",
+    title: ["A IA prepara.", "Uma pessoa revisa."],
+    itens: [
+      { icone: "ia", titulo: "O que a IA faz", texto: "Lê os demonstrativos e as guias, identifica o motivo de cada glosa e prepara o recurso." },
+      { icone: "pessoa", titulo: "O que a pessoa faz", texto: "Confere cada recurso antes de ele seguir para o convênio." },
+      { icone: "medico", titulo: "Quando entra o médico", texto: "Nos casos clínicos, que pedem avaliação médica." },
     ],
   },
 
   security: {
     id: "seguranca",
-    title: "Como a Seiva trata seus dados",
+    title: ["Seus dados.", "Como a Seiva trata cada um deles."],
     items: [
       {
         title: "Acesso mínimo",
@@ -155,33 +164,43 @@ export const content = {
     lgpd: "Tratamos os dados em linha com a Lei Geral de Proteção de Dados (LGPD).",
   },
 
-  // CALCULADORA DE ESTIMATIVA (seção entre Segurança e a chamada final)
   calculadora: {
     id: "calculadora",
-    title: "Quanto sua clínica pode recuperar?",
-    intro: "Informe três números da sua operação e veja uma estimativa, em tempo real, do que as glosas custam hoje.",
-    // Hipótese comercial ILUSTRATIVA: parte do que hoje se perde que a Seiva poderia recuperar. Não é resultado medido.
+    title: ["Quanto as glosas custam hoje?", "Faça a conta com três números."],
+    aviso: "Estimativa com hipótese ilustrativa, não é resultado medido",
+    // Mostrada junto do aviso. O número vem de hipoteseRecuperacao.
+    hipoteseTexto: (p) => `A conta supõe que ${p}% do que hoje se perde poderia ser recuperado.`,
+    // Hipótese comercial ILUSTRATIVA. Não é resultado medido.
     hipoteseRecuperacao: 0.7,
     // Preço da Seiva por mês em R$. Enquanto for null, a calculadora NÃO mostra ROI percentual.
     precoMensal: null,
+    formulario: "Dados da sua clínica",
     campos: {
       faturamento: { label: "Faturamento mensal com convênios", placeholder: "R$ 200.000", max: 1000000000 },
       glosa: { label: "Taxa média de glosas", inicial: 10, min: 0, max: 30, passo: 0.5, ajuda: "Parte do faturamento que os planos recusam por mês." },
       recuperacao: { label: "Taxa atual de recuperação de glosas", inicial: 40, min: 0, max: 100, passo: 1, ajuda: "Quanto das glosas sua equipe já consegue reverter hoje." },
     },
+    erro: (min, max) => `Use um valor entre ${min}% e ${max}%.`,
     vazio: "Informe o faturamento mensal com convênios para ver a estimativa.",
-    destaque: { antes: "Sua clínica pode recuperar até", depois: "por mês com a Seiva." },
-    barra: { recuperado: "Recuperado hoje", potencial: "Potencial com a Seiva", resto: "Segue sem recuperar" },
+    destaque: { antes: "Estimativa de recuperação", depois: "por mês, além do que você já recupera" },
     indicadores: {
       glosado: "Glosas mensais",
-      recuperado: "Recuperado atualmente",
-      perdido: "Dinheiro que a clínica deixa de recuperar",
-      potencial: "Potencial adicional de recuperação com a Seiva",
+      recuperado: "Recuperado hoje",
+      perdido: "Segue sem recuperar hoje",
+      anual: "Estimativa de recuperação em 12 meses",
     },
-    anual: "Potencial de recuperação em 12 meses",
     roi: "Retorno estimado sobre o custo da Seiva",
-    cta: "Quero recuperar esse dinheiro",
-    ctaTexto: "Deixe a equipe da Seiva trabalhar na recuperação das suas glosas.",
+  },
+
+  perguntas: {
+    id: "perguntas",
+    title: ["Perguntas frequentes."],
+    itens: [
+      { p: "Glosas antigas entram?", r: "Só as que ainda estão no prazo de recurso do contrato." },
+      { p: "O envio é automático?", r: "Não. Cada recurso é revisado por uma pessoa e segue pelo canal do convênio, com autorização da clínica." },
+      { p: "Quanto custa?", r: "A clínica paga sobre o que o convênio pagar. O diagnóstico é gratuito." },
+      { p: "O que preciso enviar?", r: "Demonstrativos e guias, depois do contrato de proteção de dados." },
+    ],
   },
 
   // SEÇÃO GUARDADA: para mostrar os depoimentos, preencha os itens abaixo e mude "visivel" para true.
@@ -201,17 +220,11 @@ export const content = {
 
   finalBanner: {
     id: "contato",
-    title: "Foque nos pacientes. A gente cuida do resto.",
+    title: ["Foque nos pacientes.", "A gente cuida do resto."],
   },
 
   footer: {
-    groups: [
-      { title: "Solução", links: [{ label: "Uma equipe de glosas", href: "/#solucao" }] },
-      { title: "Como funciona", links: [{ label: "Do diagnóstico ao resultado", href: "/#como-funciona" }, { label: "Calculadora", href: "/#calculadora" }] },
-      { title: "Segurança", links: [{ label: "Como tratamos seus dados", href: "/#seguranca" }] },
-      { title: "Contato", links: [{ label: "Falar com a nossa equipe", href: "/#contato", whatsapp: true }] },
-      // Quando houver o email da Seiva, adicione em "links": { label: "email", href: "mailto:email" }
-    ],
+    navegacao: "Rodapé",
     rights: "Todos os direitos reservados.",
     // LINKS GUARDADOS: quando cada texto estiver publicado, coloque o link em "href" e mude "visivel" para true.
     terms: { visivel: false, label: "Termos de Uso", href: "#" },
