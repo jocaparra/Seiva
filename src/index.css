@@ -85,8 +85,9 @@ body { background: rgb(var(--c-bg)); color: rgb(var(--c-ink)); font-family: Inte
 
 @layer components {
   /* coluna central com linhas finas nas laterais */
-  .container-s { @apply mx-auto w-full max-w-[1200px] px-5 md:px-12; }
-  .moldura { @apply mx-auto w-full max-w-[1200px] border-line lg:border-x; }
+  .container-s { @apply mx-auto w-full px-5 md:px-12; } /* sempre dentro da moldura, então ocupa a largura dela */
+  /* linhas laterais e coluna de conteúdo têm a mesma largura: na metade do caminho entre 1200 px e a borda da janela */
+  .moldura { @apply mx-auto w-full border-line lg:border-x; max-width: min(100%, calc((100% + 1200px) / 2)); }
   .secao { @apply border-t border-line py-16 md:py-24; scroll-margin-top: 64px; }
   /* degradês: iguais nos dois temas */
   .fundo-topo, .fundo-azul, .fundo-azul-verde, .fundo-azul-areia, .fundo-verde-azul { color: rgb(var(--c-ink)); }

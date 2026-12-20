@@ -19,7 +19,8 @@ export function Nav({ content }) {
   const m = content.menu;
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
-      <div className="moldura container-s flex h-16 items-center justify-between gap-4">
+      <div className="moldura">
+      <div className="container-s flex h-16 items-center justify-between gap-4">
         <Marca site={content.site} />
         <NavigationMenu aria-label={m.principal} className="hidden lg:flex">
           <NavigationMenuList>
@@ -51,6 +52,7 @@ export function Nav({ content }) {
           </SheetContent>
         </Sheet>
         </div>
+      </div>
       </div>
     </header>
   );

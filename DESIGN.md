@@ -96,8 +96,8 @@ Fonte única: **Inter** (com `system-ui` de reserva).
 
 ## 4. Layout
 
-- **Moldura (`.moldura`):** coluna central de até 1200 px, com linhas laterais a partir de `lg`.
-- **Conteúdo (`.container-s`):** mesma largura, com margem interna de 20 px (48 px a partir de `md`).
+- **Moldura (`.moldura`):** as linhas laterais (a partir de `lg`) ficam na metade do caminho entre 1200 px e a borda da janela: largura = (janela + 1200 px) ÷ 2. Em 1440 px de janela, 1320 px. Tamanhos de letra e limites de largura de texto não mudam.
+- **Conteúdo (`.container-s`):** mesma largura da moldura (a relação entre as linhas e o conteúdo não mudou), com margem interna de 20 px (48 px a partir de `md`).
 - **Seção (`.secao`):** linha no topo e respiro vertical de 64 px (96 px a partir de `md`).
 - **Menu:** fixo, 64 px de altura, fundo `bg` a 90% com desfoque.
 - **Larguras de referência:** `md` 768 px, `lg` 1024 px, `xl` 1280 px.
