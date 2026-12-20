@@ -1,3 +1,6 @@
+"use client";
+
+// Página inteira. É interativa (menu, abas, calculadora), por isso roda também no navegador.
 import { content } from "./content.js";
 import Layout from "./components/Layout.jsx";
 import Hero from "./components/Hero.jsx";
