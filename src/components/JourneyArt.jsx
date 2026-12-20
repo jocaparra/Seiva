@@ -88,9 +88,9 @@ function Operacao() {
       })}
       <path d="M500 290C500 350 140 350 140 296" stroke={C.brand} strokeWidth="3" fill="none" strokeLinecap="round" strokeDasharray="8 10" />
       <path d="M130 304l10-14 10 14" stroke={C.brand} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="170" y="372" width="300" height="48" rx="24" fill={C.soft} />
-      <image href="/logo.svg" x="188" y="380" width="32" height="32" />
-      <text x="232" y="402" fontSize="15" fill={C.ink} style={T}>A cada nova glosa, o mesmo cuidado</text>
+      <rect x="150" y="372" width="340" height="48" rx="24" fill={C.soft} />
+      <image href="/logo.svg" x="168" y="380" width="32" height="32" />
+      <text x="212" y="402" fontSize="15" fill={C.ink} style={T}>A cada nova glosa, o mesmo cuidado</text>
     </Frame>
   );
 }

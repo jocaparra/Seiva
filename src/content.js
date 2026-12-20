@@ -106,27 +106,35 @@ export const content = {
     id: "como-funciona",
     title: ["Como funciona.", "Do diagnóstico ao resultado."],
     legenda: "Desenho ilustrativo",
+    abas: "Etapas",
     steps: [
       {
         title: "Diagnóstico gratuito",
+        aba: "Diagnóstico",
         art: "diagnostico",
         text: "Analisamos o seu histórico de glosas e mostramos o que foi glosado, por quê e o que vale recorrer.",
         alt: "Ilustração de um painel com os motivos de recusa",
       },
       {
         title: "Recursos das glosas dentro do prazo",
+        aba: "Recursos",
         art: "recuperacao",
         text: "Preparamos os recursos das glosas que ainda estão no prazo do contrato. Uma pessoa revisa cada um, e o envio segue pelo canal do convênio, com a sua autorização.",
         alt: "Ilustração do andamento de um recurso, do envio à resposta do plano",
       },
       {
         title: "Acompanhamento das novas glosas",
+        aba: "Acompanhamento",
+        espera: "Aguardando o pagamento do convênio", // mostrado com um ícone girando
+        esperaValor: "R$ 1.000,00", // valor fictício, só para ilustrar
+        esperaLegenda: "Desenho ilustrativo com valor fictício",
         art: "operacao",
         text: "Cuidamos das glosas novas conforme elas chegam, acompanhamos os prazos e conferimos o que o convênio pagou.",
         alt: "Ilustração do ciclo: a glosa chega, a IA analisa, uma pessoa revisa e o plano responde",
       },
       {
         title: "Prevenção e relatórios",
+        aba: "Prevenção",
         art: "prevencao",
         text: "Mostramos por que as glosas acontecem e o que mudar no faturamento para que aconteçam menos.",
         alt: "Ilustração de um gráfico de glosas ao longo do tempo e um relatório com ajustes",

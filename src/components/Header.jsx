@@ -1,5 +1,6 @@
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { CtaButton } from "./shared.jsx";
 
@@ -18,11 +19,15 @@ export function Nav({ content }) {
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className="moldura container-s flex h-16 items-center justify-between gap-4">
         <Marca site={content.site} />
-        <nav aria-label={m.principal} className="hidden items-center gap-8 lg:flex">
-          {content.nav.map((l) => (
-            <a key={l.href} href={l.href} className="text-[15px] text-ink hover:text-action">{l.label}</a>
-          ))}
-        </nav>
+        <NavigationMenu aria-label={m.principal} className="hidden lg:flex">
+          <NavigationMenuList>
+            {content.nav.map((l) => (
+              <NavigationMenuItem key={l.href}>
+                <NavigationMenuLink href={l.href} className={`${navigationMenuTriggerStyle()} rounded-full bg-transparent text-[15px]`}>{l.label}</NavigationMenuLink>
+              </NavigationMenuItem>
+            ))}
+          </NavigationMenuList>
+        </NavigationMenu>
         <div className="hidden lg:block"><CtaButton size="sm" content={content} /></div>
         <Sheet>
           <SheetTrigger asChild>

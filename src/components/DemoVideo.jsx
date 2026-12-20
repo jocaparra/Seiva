@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const menosMovimento = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -69,11 +70,11 @@ export default function DemoVideo({ video }) {
       <video ref={ref} className="h-full w-full" src={video.src} poster={video.poster} preload="none" playsInline muted={!comSom} loop={!comSom} onEnded={aoTerminar} aria-label={video.descricao} />
       {/* área de clique invisível sobre o vídeo inteiro; teclado e leitor de tela usam o botão do ícone */}
       <div onClick={alternar} aria-hidden="true" className="absolute inset-0 cursor-pointer" />
-      <button type="button" onClick={alternar} aria-label={comSom ? video.desligarSom : video.ligarSom} className="group absolute bottom-2.5 right-2.5 grid h-6 w-6 place-items-center rounded-full bg-black/60 text-white shadow-[0_4px_10px_rgba(0,0,0,0.15)] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-black/80 hover:shadow-[0_6px_16px_rgba(0,0,0,0.28)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-action motion-safe:hover:scale-[1.14] motion-safe:active:scale-95 md:bottom-4 md:right-4 md:h-8 md:w-8">
+      <Button type="button" variant="ghost" size="icon" onClick={alternar} aria-label={comSom ? video.desligarSom : video.ligarSom} className="group absolute bottom-2.5 right-2.5 grid h-6 w-6 place-items-center rounded-full bg-black/60 text-white hover:text-white [&_svg]:size-3 md:[&_svg]:size-4 shadow-[0_4px_10px_rgba(0,0,0,0.15)] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-black/80 hover:shadow-[0_6px_16px_rgba(0,0,0,0.28)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-action motion-safe:hover:scale-[1.14] motion-safe:active:scale-95 md:bottom-4 md:right-4 md:h-8 md:w-8">
         {/* anel que pulsa só enquanto o mouse está sobre o ícone */}
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border-2 border-black/60 opacity-0 motion-safe:group-hover:animate-halo" />
         <IconeSom ligado={comSom} />
-      </button>
+      </Button>
     </div>
   );
 }

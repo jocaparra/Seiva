@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Reveal, Img, Video, Arrow } from "./shared.jsx";
 
 export default function Testimonials({ content }) {
@@ -27,8 +28,8 @@ export default function Testimonials({ content }) {
             <p className="text-[18px] text-ink" aria-live="polite">{cur.caption}</p>
             <div className="flex items-center gap-3">
               <span className="mr-2 text-[15px] text-mute">{t.counter(i + 1, n)}</span>
-              <button type="button" className="arrow-btn" aria-label={t.prev} onClick={() => go(i - 1)}><Arrow dir="left" /></button>
-              <button type="button" className="arrow-btn" aria-label={t.next} onClick={() => go(i + 1)}><Arrow /></button>
+              <Button type="button" variant="outline" size="icon" className="h-12 w-12" aria-label={t.prev} onClick={() => go(i - 1)}><Arrow dir="left" /></Button>
+              <Button type="button" variant="outline" size="icon" className="h-12 w-12" aria-label={t.next} onClick={() => go(i + 1)}><Arrow /></Button>
             </div>
           </div>
           <ul className="mt-6 grid grid-cols-3 gap-3 md:gap-5">

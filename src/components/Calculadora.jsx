@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { Info } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Reveal, Titulo, CtaButton, usePrefersReducedMotion } from "./shared.jsx";
 
@@ -56,7 +59,7 @@ export function CampoMoeda({ label, placeholder, max, valor, onChange }) {
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="block text-[15px] font-medium text-ink">{label}</label>
+      <Label htmlFor={id} className="block text-[15px] text-ink">{label}</Label>
       <Input
         id={id}
         type="text"
@@ -90,7 +93,7 @@ export function CampoPercentual({ label, ajuda, min, max, passo, valor, onChange
   return (
     <div>
       <div className="flex items-end justify-between gap-4">
-        <label htmlFor={`${id}-n`} className="block text-[15px] font-medium text-ink">{label}</label>
+        <Label htmlFor={`${id}-n`} className="block text-[15px] leading-snug text-ink">{label}</Label>
         <div className="flex items-center gap-1">
           <Input
             id={`${id}-n`}
@@ -155,8 +158,11 @@ export default function Calculadora({ content }) {
     <section id={c.id} className="secao">
       <div className="container-s">
         <Titulo partes={c.title} />
-        <Reveal as="p" className="mt-6 rounded-xl border border-[#B7791F]/40 bg-[#FBEBD0] px-4 py-3 text-[16px] text-[#5C3900]">
-          <strong className="font-semibold">{c.aviso}.</strong> {c.hipoteseTexto(Math.round(c.hipoteseRecuperacao * 100))}
+        <Reveal className="mt-6">
+          <Alert role="note" className="rounded-xl border-[#B7791F]/40 bg-[#FBEBD0] text-[#5C3900] [&>svg]:text-[#5C3900]">
+            <Info aria-hidden="true" className="h-5 w-5" />
+            <AlertDescription className="text-[16px]"><strong className="font-semibold">{c.aviso}.</strong> {c.hipoteseTexto(Math.round(c.hipoteseRecuperacao * 100))}</AlertDescription>
+          </Alert>
         </Reveal>
 
         <Reveal className="mt-4">

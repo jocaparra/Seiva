@@ -42,7 +42,6 @@ body { background: #F6F4EE; color: #1B2A33; font-family: Inter, system-ui, sans-
   .moldura { @apply mx-auto w-full max-w-[1200px] border-line lg:border-x; }
   .secao { @apply border-t border-line py-16 md:py-24; scroll-margin-top: 64px; }
   .h-section { @apply max-w-[24ch] font-display font-medium leading-[1.1] tracking-[-0.025em] text-ink; font-size: clamp(2rem, 4.2vw, 3.25rem); text-wrap: balance; }
-  .arrow-btn { @apply grid h-12 w-12 place-items-center rounded-full border border-ink/30 text-ink transition hover:bg-ink hover:text-white disabled:opacity-40; }
 }
 
 /* Entrada ao rolar (só quando há JS e o usuário aceita movimento) */
