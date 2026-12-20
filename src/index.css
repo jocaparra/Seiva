@@ -67,3 +67,26 @@ body { background: #F6F4EE; color: #1B2A33; font-family: Inter, system-ui, sans-
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .art-pulse { animation: none; opacity: 0; }
 }
+
+/* scroll-fade: bordas que esmaecem numa área com rolagem. Adaptado de shadcn/tailwind.css (feito para Tailwind 4).
+   Onde o navegador não liga a animação à rolagem, as duas bordas ficam esmaecidas. */
+@property --scroll-fade-t { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --scroll-fade-b { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@keyframes scroll-fade-reveal-t { from { --scroll-fade-t: 0px; } to { --scroll-fade-t: var(--scroll-fade-size, min(12%, 2.5rem)); } }
+@keyframes scroll-fade-reveal-b { from { --scroll-fade-b: var(--scroll-fade-size, min(12%, 2.5rem)); } to { --scroll-fade-b: 0px; } }
+.scroll-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scroll-fade-t, 0px), #000 calc(100% - var(--scroll-fade-b, 0px)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--scroll-fade-t, 0px), #000 calc(100% - var(--scroll-fade-b, 0px)), transparent 100%);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-fade {
+    animation: scroll-fade-reveal-t 1ms ease-in-out, scroll-fade-reveal-b 1ms ease-in-out;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range: 0 6rem, calc(100% - 6rem) 100%;
+    animation-fill-mode: both;
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .scroll-fade { --scroll-fade-t: var(--scroll-fade-size, min(12%, 2.5rem)); --scroll-fade-b: var(--scroll-fade-size, min(12%, 2.5rem)); }
+}
+.scroll-fade-24 { --scroll-fade-size: 6rem; }

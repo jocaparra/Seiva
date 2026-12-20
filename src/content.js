@@ -106,27 +106,66 @@ export const content = {
     id: "como-funciona",
     title: ["Como funciona.", "Do diagnóstico ao resultado."],
     legenda: "Desenho ilustrativo",
-    abas: "Etapas",
     steps: [
       {
         title: "Diagnóstico gratuito",
-        aba: "Diagnóstico",
         art: "diagnostico",
         // mostra uma tabela (com os dados de "janela") no lugar do desenho
-        tabela: { total: "Total em análise", valorTotal: "R$ 695,50", legenda: "Exemplo com dados fictícios" },
+        tabela: {
+          total: "Total em análise", // a soma é calculada a partir das linhas
+          legenda: "Exemplo com dados fictícios",
+          rolagem: "Lista de glosas de exemplo, role para ver mais",
+          // linhas além das três da janela do topo (todas fictícias)
+          linhas: [
+            { guia: "EXEMPLO-004", situacao: "Recorrer", valor: "R$ 150,00" },
+            { guia: "EXEMPLO-005", situacao: "Falta documento", valor: "R$ 210,00" },
+            { guia: "EXEMPLO-006", situacao: "Recorrer", valor: "R$ 75,00" },
+            { guia: "EXEMPLO-007", situacao: "Revisão médica", valor: "R$ 360,00" },
+            { guia: "EXEMPLO-008", situacao: "Recorrer", valor: "R$ 130,00" },
+            { guia: "EXEMPLO-009", situacao: "Falta documento", valor: "R$ 88,00" },
+            { guia: "EXEMPLO-010", situacao: "Recorrer", valor: "R$ 240,00" },
+          ],
+        },
         text: "Analisamos o seu histórico de glosas e mostramos o que foi glosado, por quê e o que vale recorrer.",
         alt: "Tabela de exemplo com as glosas encontradas no diagnóstico",
       },
       {
         title: "Recursos das glosas dentro do prazo",
-        aba: "Recursos",
         art: "recuperacao",
+        // mostra uma tabela de recursos no lugar do desenho (dados fictícios)
+        recursos: {
+          legenda: "Exemplo com dados fictícios. Os números escondem a identidade das glosas.",
+          colunas: { status: "Status", glosa: "Glosa", valor: "Valor" },
+          busca: "Filtrar glosas...",
+          botaoColunas: "Colunas",
+          vazio: "Nenhum resultado.",
+          anterior: "Anterior",
+          proxima: "Próxima",
+          selecionarTudo: "Selecionar tudo",
+          selecionar: "Selecionar glosa",
+          selecionadas: (n, total) => `${n} de ${total} linha(s) selecionada(s)`,
+          acoes: "Ações",
+          copiar: "Copiar número da glosa",
+          outrasAcoes: ["Ver detalhes da glosa", "Ver o recurso"],
+          // números sorteados e mascarados, sem nome de paciente, clínica ou convênio
+          linhas: [
+            { status: "Sucesso", tom: "sucesso", glosa: "••••-2470", valor: "R$ 316,00" },
+            { status: "Sucesso", tom: "sucesso", glosa: "••••-9771", valor: "R$ 242,00" },
+            { status: "Em andamento", tom: "andamento", glosa: "••••-2556", valor: "R$ 837,00" },
+            { status: "Pendente", tom: "pendente", glosa: "••••-5751", valor: "R$ 874,00" },
+            { status: "Negado", tom: "negado", glosa: "••••-7339", valor: "R$ 721,00" },
+            { status: "Em andamento", tom: "andamento", glosa: "••••-5814", valor: "R$ 180,00" },
+            { status: "Sucesso", tom: "sucesso", glosa: "••••-4709", valor: "R$ 95,50" },
+            { status: "Pendente", tom: "pendente", glosa: "••••-6795", valor: "R$ 420,00" },
+            { status: "Em andamento", tom: "andamento", glosa: "••••-1254", valor: "R$ 150,00" },
+            { status: "Sucesso", tom: "sucesso", glosa: "••••-3674", valor: "R$ 130,00" },
+          ],
+        },
         text: "Preparamos os recursos das glosas que ainda estão no prazo do contrato. Uma pessoa revisa cada um, e o envio segue pelo canal do convênio, com a sua autorização.",
-        alt: "Ilustração do andamento de um recurso, do envio à resposta do plano",
+        alt: "Tabela de exemplo com o andamento dos recursos",
       },
       {
         title: "Acompanhamento das novas glosas",
-        aba: "Acompanhamento",
         espera: "Aguardando o pagamento do convênio", // mostrado com um ícone girando
         esperaValor: "R$ 1.000,00", // valor fictício, só para ilustrar
         esperaLegenda: "Desenho ilustrativo com valor fictício",
@@ -136,10 +175,34 @@ export const content = {
       },
       {
         title: "Prevenção e relatórios",
-        aba: "Prevenção",
         art: "prevencao",
+        // mostra um gráfico no lugar do desenho. NÚMEROS FICTÍCIOS: troque só por resultado medido.
+        grafico: {
+          titulo: "Quantidade de glosas por mês",
+          selo: "Simulação ilustrativa, não é resultado medido",
+          legenda: "Números fictícios, só para mostrar a ideia",
+          sem: "Sem a Seiva",
+          com: "Com a Seiva",
+          mes: "Mês",
+          periodo: "Período mostrado",
+          periodos: [{ meses: 12, label: "12 meses" }, { meses: 6, label: "6 meses" }, { meses: 3, label: "3 meses" }],
+          dados: [
+            { sem: 100, com: 100 },
+            { sem: 104, com: 92 },
+            { sem: 98, com: 85 },
+            { sem: 102, com: 78 },
+            { sem: 101, com: 70 },
+            { sem: 105, com: 64 },
+            { sem: 99, com: 58 },
+            { sem: 103, com: 53 },
+            { sem: 100, com: 49 },
+            { sem: 104, com: 46 },
+            { sem: 102, com: 44 },
+            { sem: 101, com: 42 },
+          ],
+        },
         text: "Mostramos por que as glosas acontecem e o que mudar no faturamento para que aconteçam menos.",
-        alt: "Ilustração de um gráfico de glosas ao longo do tempo e um relatório com ajustes",
+        alt: "Simulação: quantidade de glosas por mês sem a Seiva fica estável e com a Seiva cai",
       },
     ],
   },
@@ -210,6 +273,8 @@ export const content = {
       { p: "O envio é automático?", r: "Não. Cada recurso é revisado por uma pessoa e segue pelo canal do convênio, com autorização da clínica." },
       { p: "Quanto custa?", r: "A clínica paga sobre o que o convênio pagar. O diagnóstico é gratuito." },
       { p: "O que preciso enviar?", r: "Demonstrativos e guias, depois do contrato de proteção de dados." },
+      { p: "Minha equipe precisa operar algum software?", r: "Não. A Seiva é um serviço feito por uma equipe, não um software para a clínica operar." },
+      { p: "Quem revisa os recursos?", r: "Uma pessoa revisa cada recurso antes do envio. Os casos clínicos vão para um médico." },
     ],
   },
 
