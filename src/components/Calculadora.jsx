@@ -159,7 +159,7 @@ export default function Calculadora({ content }) {
       <div className="container-s">
         <Titulo partes={c.title} />
         <Reveal className="mt-6">
-          <Alert role="note" className="rounded-xl border-[#B7791F]/40 bg-[#FBEBD0] text-[#5C3900] dark:bg-[#3D3016] dark:text-[#F3D29A] [&>svg]:text-[#5C3900] dark:[&>svg]:text-[#F3D29A]">
+          <Alert role="note" className="rounded-xl border-[#B7791F]/40 bg-[#FBEBD0] text-[#5C3900] dark:bg-[#3D3016] dark:text-[#F3D29A] [&>svg]:text-[#5C3900] dark:[&>svg]:text-[#F3D29A] [&>svg]:!top-[9px]">
             <Info aria-hidden="true" className="h-5 w-5" />
             <AlertDescription className="text-[16px]"><strong className="font-semibold">{c.aviso}.</strong> {c.hipoteseTexto(Math.round(c.hipoteseRecuperacao * 100))}</AlertDescription>
           </Alert>
