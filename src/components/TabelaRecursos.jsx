@@ -25,10 +25,10 @@ const features = tableFeatures({
 const coluna = createColumnHelper();
 
 const TONS = {
-  sucesso: "bg-[#DDF0E0] text-[#1E5B2C]",
+  sucesso: "bg-[#DDF0E0] text-[#1E5B2C] dark:bg-[#1F3D28] dark:text-[#A8DDB5]",
   andamento: "bg-soft text-actionDark",
-  pendente: "bg-[#FBEBD0] text-[#7A4B00]",
-  negado: "bg-[#FBE1DE] text-[#8F1D14]",
+  pendente: "bg-[#FBEBD0] text-[#7A4B00] dark:bg-[#3D3016] dark:text-[#F3D29A]",
+  negado: "bg-[#FBE1DE] text-[#8F1D14] dark:bg-[#45211D] dark:text-[#F5B5AE]",
 };
 
 // "R$ 1.234,50" -> centavos, para ordenar pelo número
@@ -107,7 +107,7 @@ export default function TabelaRecursos({ recursos: r, descricao }) {
   return (
     <Card className="overflow-hidden rounded-2xl border-0 p-1.5 shadow-none sm:p-3">
       <div className="flex items-center gap-2 pb-2">
-        <Input value={filtro} onChange={(e) => table.getColumn("glosa")?.setFilterValue(e.target.value)} placeholder={r.busca} aria-label={r.busca} className="h-9 min-w-0 flex-1 bg-white text-[13px] md:text-[13px]" />
+        <Input value={filtro} onChange={(e) => table.getColumn("glosa")?.setFilterValue(e.target.value)} placeholder={r.busca} aria-label={r.busca} className="h-9 min-w-0 flex-1 bg-card text-[13px] md:text-[13px]" />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="outline" size="sm" className="rounded-md">{r.botaoColunas}<ChevronDown /></Button>

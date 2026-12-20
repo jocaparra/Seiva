@@ -71,7 +71,7 @@ export function CampoMoeda({ label, placeholder, max, valor, onChange }) {
           const digitos = e.target.value.replace(/\D/g, "").slice(0, 12);
           onChange(digitos ? limitar(Number(digitos), 0, max) : null);
         }}
-        className="mt-2 h-14 bg-white text-[22px] font-medium tabular-nums md:text-[22px]"
+        className="mt-2 h-14 bg-card text-[22px] font-medium tabular-nums md:text-[22px]"
       />
     </div>
   );
@@ -105,7 +105,7 @@ export function CampoPercentual({ label, ajuda, min, max, passo, valor, onChange
             aria-describedby={`${id}-ajuda${erro ? ` ${id}-erro` : ""}`}
             onChange={(e) => digitar(e.target.value.replace(/[^\d.,]/g, "").slice(0, 5))}
             onBlur={() => { setTexto(pctTexto(valor)); setErro(false); }}
-            className={`h-11 w-[4.5rem] bg-white text-right text-[18px] font-medium tabular-nums md:text-[18px] ${erro ? "border-destructive" : ""}`}
+            className={`h-11 w-[4.5rem] bg-card text-right text-[18px] font-medium tabular-nums md:text-[18px] ${erro ? "border-destructive" : ""}`}
           />
           <span className="text-[18px] font-medium" aria-hidden="true">%</span>
         </div>
@@ -159,7 +159,7 @@ export default function Calculadora({ content }) {
       <div className="container-s">
         <Titulo partes={c.title} />
         <Reveal className="mt-6">
-          <Alert role="note" className="rounded-xl border-[#B7791F]/40 bg-[#FBEBD0] text-[#5C3900] [&>svg]:text-[#5C3900]">
+          <Alert role="note" className="rounded-xl border-[#B7791F]/40 bg-[#FBEBD0] text-[#5C3900] dark:bg-[#3D3016] dark:text-[#F3D29A] [&>svg]:text-[#5C3900] dark:[&>svg]:text-[#F3D29A]">
             <Info aria-hidden="true" className="h-5 w-5" />
             <AlertDescription className="text-[16px]"><strong className="font-semibold">{c.aviso}.</strong> {c.hipoteseTexto(Math.round(c.hipoteseRecuperacao * 100))}</AlertDescription>
           </Alert>
@@ -173,7 +173,7 @@ export default function Calculadora({ content }) {
               <CampoPercentual {...f.recuperacao} mensagemErro={c.erro} valor={recuperacao} onChange={setRecuperacao} />
             </form>
 
-            <div className="flex flex-col border-t border-line bg-soft p-5 md:p-9 lg:border-l lg:border-t-0">
+            <div className="flex flex-col border-t border-line fundo-azul-verde p-5 md:p-9 lg:border-l lg:border-t-0">
               <p className="sr-only" aria-live="polite">{anuncio}</p>
               {temResultado ? (
                 <>

@@ -13,7 +13,7 @@ export default function GraficoGlosas({ grafico, descricao }) {
   const parado = usePrefersReducedMotion();
   const config = {
     sem: { label: grafico.sem, color: "#8A96A0" },
-    com: { label: grafico.com, color: "#2F6DB5" },
+    com: { label: grafico.com, color: "rgb(var(--c-action))" },
   };
   const dados = grafico.dados.slice(0, Number(meses)).map((d, i) => ({ mes: `${grafico.mes} ${i + 1}`, ...d }));
 
@@ -31,7 +31,7 @@ export default function GraficoGlosas({ grafico, descricao }) {
             </SelectContent>
           </Select>
         </div>
-        <Badge variant="outline" className="self-start rounded-full border-[#B7791F]/40 bg-[#FBEBD0] text-[12px] text-[#5C3900]">{grafico.selo}</Badge>
+        <Badge variant="outline" className="self-start rounded-full border-[#B7791F]/40 bg-[#FBEBD0] text-[12px] text-[#5C3900] dark:bg-[#3D3016] dark:text-[#F3D29A]">{grafico.selo}</Badge>
       </CardHeader>
       <CardContent className="px-2 pb-3 pt-4">
         <ChartContainer config={config} className="aspect-auto h-[240px] w-full" role="img" aria-label={descricao}>

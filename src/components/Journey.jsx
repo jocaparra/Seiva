@@ -56,10 +56,10 @@ const TOPO = 64; // px: altura do menu; o card começa colado nele
 const FAIXA = 48; // px: faixa do nome de cada etapa (h-12)
 // fundo do painel de cada etapa
 const FUNDOS = [
-  "bg-[linear-gradient(150deg,#D6E6F7,#F1F6FC_55%,#BFD8F2)]",
-  "bg-[linear-gradient(150deg,#C9DEF5,#EAF2FB_50%,#D9ECDD)]",
-  "bg-[linear-gradient(150deg,#E4EEF9,#C4DAF3_55%,#F4EBDA)]",
-  "bg-[linear-gradient(150deg,#D9ECDD,#EEF5FC_50%,#C6DBF4)]",
+  "fundo-azul",
+  "fundo-azul-verde",
+  "fundo-azul-areia",
+  "fundo-verde-azul",
 ];
 
 // Deixa todos com a mesma altura e calcula onde cada um gruda. Se a tela for baixa, a faixa à mostra

@@ -54,7 +54,29 @@ Aviso de simulação ou estimativa: fundo `#FBEBD0`, texto `#5C3900`, borda `#B7
 ### Degradês
 
 - **Topo (janela do produto):** `linear-gradient(160deg, #E8F0FA 0%, #BBD7F3 55%, #76ACE1 100%)`
+- **Azul suave (`.fundo-azul`):** `linear-gradient(150deg, #D6E6F7, #F1F6FC 55%, #BFD8F2)`. Usado no painel da etapa 1. Para um novo painel azul, use esta classe.
+- **Azul e verde (`.fundo-azul-verde`):** `linear-gradient(150deg, #C9DEF5, #EAF2FB 50%, #D9ECDD)`. Usado no painel da etapa 2 e no lado do resultado da calculadora.
 - **Painéis do "Como funciona"** (um por etapa, a 150°): ver `FUNDOS` em `src/components/Journey.jsx`. São azuis claros com toques de verde (`#D9ECDD`) e areia (`#F4EBDA`).
+
+### Modo escuro
+
+O botão no menu (`mode-toggle.jsx`, sol no claro e meia lua no escuro) oferece **Claro**, **Escuro** e **Sistema**. O padrão é Sistema, que segue o aparelho do visitante. A escolha fica no navegador (`next-themes`, sem cookie).
+
+No escuro, o fundo é quase preto e a árvore do logo fica branca (`public/logo-branco.svg`). As classes (`bg-bg`, `text-ink`, `bg-soft` etc.) mudam sozinhas pelas variáveis `--c-*` em `src/index.css`.
+
+| Classe | Claro | Escuro |
+| --- | --- | --- |
+| `bg` | `#F6F4EE` | `#0F0F0F` |
+| `card` | `#FFFFFF` | `#151515` |
+| `ink` | `#1B2A33` | `#EDEAE0` |
+| `mute` | `#5A6B75` | `#9A958A` |
+| `line` | `#D5DCE2` | `#222222` |
+| `soft` | `#E8F0FA` | `#16222F` |
+| `action` (texto e ícones) | `#2F6DB5` | `#74AEEA` |
+
+- O fundo dos botões principais continua `#2F6DB5` com texto branco.
+- Use `bg-card` no lugar de `bg-white`, e a classe `dark:` nos selos com cor fixa.
+- **Os painéis com degradê (`.fundo-*`) ficam claros nos dois temas**, com tudo o que está dentro deles: tabelas, gráfico, textos, desenhos e logo azul. As classes `dark:` não valem ali. Menus que abrem a partir deles seguem o tema da página.
 
 ## 3. Tipografia
 
@@ -82,13 +104,11 @@ Fonte única: **Inter** (com `system-ui` de reserva).
 
 ## 5. Formas e sombras
 
-| Elemento | Cantos |
-| --- | --- |
-| Botões e selos | totalmente redondos (`rounded-full`) |
-| Cards | 16 px (`rounded-2xl`) |
-| Cards empilhados do "Como funciona" | retos (`rounded-none`) |
-| Campos e menus | `--radius` (12 px) e derivados |
-| Caixa de seleção | 4 px |
+**Cantos retos em tudo:** botões, cards, campos, menus, selos, caixas de seleção e ilustrações são quadrados ou retângulos. A regra está em `src/index.css` (`border-radius: 0 !important`), então as classes `rounded-*` que vêm do shadcn/ui não têm efeito. Nos desenhos em SVG, use `<rect>` sem `rx`.
+
+**Exceção:** os três botões no canto superior esquerdo das janelas são redondos, como no Safari: vermelho `#FF5F57`, amarelo `#FEBC2E` e verde `#28C840`, nos dois temas. Em HTML use a classe `.bolinha`; em SVG, `<circle>`.
+
+Também ficam como são o logo e as formas dentro dos ícones.
 
 Sombras são exceção: a janela do topo (`0 30px 60px -30px rgba(15,42,46,.45)`) e a borda de cima dos cards empilhados (`0 -18px 36px -26px rgba(15,42,46,.4)`). Os demais cards usam só a borda.
 
@@ -98,11 +118,12 @@ Use o que já existe em `src/components/ui/` antes de criar outro.
 
 - **Botão principal:** `CtaButton` (em `shared.jsx`). Abre o WhatsApp. É o único contato do site.
 - **Botões secundários:** `Button` com `variant="outline"` ou `"ghost"`.
-- **Card:** `Card` com `rounded-2xl shadow-none`.
+- **Card:** `Card` com `shadow-none`.
 - **Cards de recurso:** ícone de 32 px, traço 1,5, cor `action`; título de 20 px; texto em `mute`.
 - **Perguntas:** `Accordion` sem quadro, só com linhas entre os itens; a primeira começa aberta.
 - **Tabelas:** `Table`. Para filtro, ordenação e páginas, TanStack Table (ver `TabelaRecursos.jsx`).
 - **Lista longa com rolagem:** classes `scroll-fade scroll-fade-24`, para as bordas esmaecerem.
+- **Calculadora:** card dividido em dois; campos sobre branco à esquerda, resultado sobre `.fundo-azul-verde` à direita (embaixo no celular), sempre com o aviso de estimativa.
 - **Gráfico:** `chart.jsx` (Recharts). "Sem a Seiva" em `#8A96A0`, "Com a Seiva" em `action`.
 
 ### Cards empilhados ("Como funciona")

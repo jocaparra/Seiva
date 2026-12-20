@@ -1,4 +1,5 @@
 import "../index.css";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const titulo = "Seiva | Recuperação de glosas para clínicas e hospitais";
 const descricao = "Preparamos os recursos das suas glosas, uma pessoa revisa, e você só paga sobre o que o convênio pagar.";
@@ -19,7 +20,12 @@ export const metadata = {
   },
 };
 
-export const viewport = { themeColor: "#F6F4EE" };
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F4EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F0F0F" },
+  ],
+};
 
 export default function RootLayout({ children }) {
   return (
@@ -31,7 +37,11 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet" />
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

@@ -44,7 +44,7 @@ export default function Modal({ content, onClose }) {
   };
 
   const L = f.fields;
-  const input = "mt-1.5 w-full rounded-xl border border-ink/30 bg-white px-4 py-3 text-[16px] text-ink focus:border-action";
+  const input = "mt-1.5 w-full rounded-xl border border-ink/30 bg-card px-4 py-3 text-[16px] text-ink focus:border-action";
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-deep/70 p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="modal-t" className="relative my-6 w-full max-w-[560px] rounded-3xl bg-bg p-6 md:p-9">

@@ -8,7 +8,8 @@ export const content = {
   site: {
     name: "Seiva",
     logo: "/logo.svg", // [TROCAR] por /logo.png quando enviar a logo oficial (coloque o arquivo na pasta public)
-    logoAlt: "Logo da Seiva, uma árvore azul em três camadas",
+    logoEscuro: "/logo-branco.svg", // a mesma árvore em branco, para o modo escuro
+    logoAlt: "Logo da Seiva, uma árvore em três camadas",
     year: 2026,
     // Todos os botões "Falar com a nossa equipe" abrem este WhatsApp (DDI 55 + DDD + número, só dígitos).
     whatsapp: "5519999560806",
@@ -53,7 +54,7 @@ export const content = {
     { label: "Segurança", href: "#seguranca" },
     { label: "Perguntas", href: "#perguntas" },
   ],
-  menu: { abrir: "Abrir menu", titulo: "Menu", principal: "Principal", pular: "Ir para o conteúdo" },
+  menu: { abrir: "Abrir menu", titulo: "Menu", principal: "Principal", pular: "Ir para o conteúdo", tema: { rotulo: "Trocar tema", claro: "Claro", escuro: "Escuro", sistema: "Sistema" } },
 
   // Títulos em duas partes: a primeira aparece escura, a segunda cinza.
   hero: {

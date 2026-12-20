@@ -2,20 +2,21 @@ import animate from "tailwindcss-animate";
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: ["class"],
+  // as classes "dark:" não valem dentro dos painéis com degradê, que ficam sempre claros
+  darkMode: ["variant", "&:is(.dark *):not(:is([class*=fundo-] *))"],
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        // cores da Seiva
-        bg: "#F6F4EE",
-        ink: "#1B2A33",
-        brand: "#4890D6",
-        action: "#2F6DB5",
-        actionDark: "#245A98",
-        soft: "#E8F0FA",
-        mute: "#5A6B75",
-        line: "#D5DCE2",
+        // cores da Seiva (valores do claro e do escuro em src/index.css)
+        bg: "rgb(var(--c-bg) / <alpha-value>)",
+        ink: "rgb(var(--c-ink) / <alpha-value>)",
+        brand: "rgb(var(--c-brand) / <alpha-value>)",
+        action: "rgb(var(--c-action) / <alpha-value>)",
+        actionDark: "rgb(var(--c-action-dark) / <alpha-value>)",
+        soft: "rgb(var(--c-soft) / <alpha-value>)",
+        mute: "rgb(var(--c-mute) / <alpha-value>)",
+        line: "rgb(var(--c-line) / <alpha-value>)",
         deep: "#0F2A2E",
         // nomes usados pelo shadcn/ui; os valores (as mesmas cores) ficam em src/index.css
         background: "hsl(var(--background))",
