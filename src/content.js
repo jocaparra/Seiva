@@ -106,9 +106,11 @@ export const content = {
     id: "como-funciona",
     title: ["Como funciona.", "Do diagnóstico ao resultado."],
     legenda: "Desenho ilustrativo",
+    topicos: "Etapas", // nome da lista lateral para leitores de tela
     steps: [
       {
         title: "Diagnóstico gratuito",
+        topico: "Diagnóstico",
         art: "diagnostico",
         // mostra uma tabela (com os dados de "janela") no lugar do desenho
         tabela: {
@@ -131,6 +133,7 @@ export const content = {
       },
       {
         title: "Recursos das glosas dentro do prazo",
+        topico: "Recursos",
         art: "recuperacao",
         // mostra uma tabela de recursos no lugar do desenho (dados fictícios)
         recursos: {
@@ -166,6 +169,7 @@ export const content = {
       },
       {
         title: "Acompanhamento das novas glosas",
+        topico: "Acompanhamento",
         espera: "Aguardando o pagamento do convênio", // mostrado com um ícone girando
         esperaValor: "R$ 1.000,00", // valor fictício, só para ilustrar
         esperaLegenda: "Desenho ilustrativo com valor fictício",
@@ -175,6 +179,7 @@ export const content = {
       },
       {
         title: "Prevenção e relatórios",
+        topico: "Prevenção",
         art: "prevencao",
         // mostra um gráfico no lugar do desenho. NÚMEROS FICTÍCIOS: troque só por resultado medido.
         grafico: {
