@@ -112,8 +112,10 @@ export const content = {
         title: "Diagnóstico gratuito",
         aba: "Diagnóstico",
         art: "diagnostico",
+        // mostra uma tabela (com os dados de "janela") no lugar do desenho
+        tabela: { total: "Total em análise", valorTotal: "R$ 695,50", legenda: "Exemplo com dados fictícios" },
         text: "Analisamos o seu histórico de glosas e mostramos o que foi glosado, por quê e o que vale recorrer.",
-        alt: "Ilustração de um painel com os motivos de recusa",
+        alt: "Tabela de exemplo com as glosas encontradas no diagnóstico",
       },
       {
         title: "Recursos das glosas dentro do prazo",

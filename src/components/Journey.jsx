@@ -1,11 +1,47 @@
 import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Reveal, Titulo } from "./shared.jsx";
 import JourneyArt from "./JourneyArt.jsx";
 
 // Uma aba por etapa e um card grande com o texto e o desenho da etapa escolhida.
 const numero = (i) => String(i + 1).padStart(2, "0");
+
+// Tabela da etapa 1. Usa três das colunas da janela do topo: guia, situação e valor.
+function TabelaDiagnostico({ janela, tabela, descricao }) {
+  const [guia, valor, situacao] = janela.colunas;
+  return (
+    <div className="py-2 md:px-[6.25%] md:py-3">
+      <Card className="overflow-hidden rounded-2xl border-0 shadow-none">
+        <Table aria-label={descricao} className="text-[11px] sm:text-[14px]">
+          <TableHeader>
+            <TableRow>
+              <TableHead className="px-2 sm:px-3 text-mute">{guia}</TableHead>
+              <TableHead className="px-1 text-mute sm:px-2">{situacao}</TableHead>
+              <TableHead className="px-2 sm:px-3 text-right text-mute">{valor}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {janela.linhas.map((l) => (
+              <TableRow key={l.guia}>
+                <TableCell className="whitespace-nowrap px-2 sm:px-3 py-4 font-medium">{l.guia}</TableCell>
+                <TableCell className="px-1 leading-tight sm:px-2">{l.situacao}</TableCell>
+                <TableCell className="whitespace-nowrap px-2 sm:px-3 text-right tabular-nums">{l.valor}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+          <TableFooter>
+            <TableRow>
+              <TableCell colSpan={2} className="px-2 sm:px-3 py-4">{tabela.total}</TableCell>
+              <TableCell className="whitespace-nowrap px-2 sm:px-3 text-right tabular-nums">{tabela.valorTotal}</TableCell>
+            </TableRow>
+          </TableFooter>
+        </Table>
+      </Card>
+    </div>
+  );
+}
 
 export default function Journey({ content }) {
   const j = content.journey;
@@ -33,7 +69,11 @@ export default function Journey({ content }) {
                     <p className="mt-4 max-w-[30rem] text-mute">{s.text}</p>
                   </div>
                   <figure className="rounded-2xl bg-soft p-3 md:p-5">
-                    <JourneyArt id={s.art} label={s.alt} />
+                    {s.tabela ? (
+                      <TabelaDiagnostico janela={content.janela} tabela={s.tabela} descricao={s.alt} />
+                    ) : (
+                      <JourneyArt id={s.art} label={s.alt} />
+                    )}
                     {s.espera ? (
                       // mesma largura do card branco do desenho (40 de 640 unidades de margem em cada lado)
                       <div className="px-[6.25%]">
@@ -47,7 +87,7 @@ export default function Journey({ content }) {
                         </Card>
                       </div>
                     ) : null}
-                    <figcaption className="mt-2 text-[14px] text-mute">{s.esperaLegenda ?? j.legenda}</figcaption>
+                    <figcaption className="mt-2 text-[14px] text-mute">{s.tabela?.legenda ?? s.esperaLegenda ?? j.legenda}</figcaption>
                   </figure>
                 </Card>
               </TabsContent>
